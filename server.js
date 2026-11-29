@@ -5,7 +5,11 @@ import { Server } from "@modelcontextprotocol/sdk/server";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio";
 import axios from "axios";
 
-const API_KEY = process.env.FMP_API_KEY || "e8ae18df38837f283f9bb1684f21788f";
+const API_KEY = process.env.FMP_API_KEY;
+if (!API_KEY) {
+  console.error("FATAL ERROR: FMP_API_KEY environment variable is not set.");
+  process.exit(1);
+}
 const BASE_URL = "https://financialmodelingprep.com/api/v3";
 
 // Create a new server instance
