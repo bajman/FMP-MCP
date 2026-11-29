@@ -6,8 +6,11 @@ const {
 } = require("@modelcontextprotocol/sdk/dist/cjs/server/stdio.js");
 const axios = require("axios");
 
-const FMP_API_KEY =
-  process.env.FMP_API_KEY || "e8ae18df38837f283f9bb1684f21788f";
+const FMP_API_KEY = process.env.FMP_API_KEY;
+if (!FMP_API_KEY) {
+  console.error("FATAL ERROR: FMP_API_KEY environment variable is not set.");
+  process.exit(1);
+}
 const FMP_BASE_URL = "https://financialmodelingprep.com/api/v3";
 
 const tools = [

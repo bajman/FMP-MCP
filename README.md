@@ -1,26 +1,28 @@
 # FMP-MCP
 
-A project utilizing the Notion API.
-
-## Project Files
-
-- `.env.example`: Example environment variable file.
-- `.gitignore`: Specifies intentionally untracked files that Git should ignore.
-- `index.js`: Main entry point for the application (likely for client-side or specific Node.js tasks).
-- `package-lock.json`: Records the exact versions of dependencies used in the project.
-- `package.json`: Contains metadata about the project, including dependencies and scripts.
-- `README.md`: This file, providing information about the project.
-- `server.js`: Server-side logic for the application.
-- `server.mjs`: Server-side logic, potentially using ES module syntax.
-
-## About
-
-(Add a more detailed description of your project here.)
+An MCP server (stdio) that exposes [Financial Modeling Prep](https://financialmodelingprep.com/) market data as tools: symbol search, company profile, quotes, historical prices, technical indicators, analyst estimates, news, earnings calendar, TTM ratios and key metrics, DCF valuation and dividends.
 
 ## Setup
 
-(Add instructions on how to set up and run the project here.)
+1. Install dependencies: `npm ci`
+2. Copy `.env.example` to `.env` and set `FMP_API_KEY` to your own key, or export it in your shell. The server exits at startup if the variable is missing. Never commit a real key.
+3. Run the server: `node server.mjs`
 
-## Usage
+## Client configuration
 
-(Add instructions on how to use the project here.)
+```json
+{
+  "mcpServers": {
+    "fmp": {
+      "command": "node",
+      "args": ["/path/to/FMP-MCP/server.mjs"],
+      "env": { "FMP_API_KEY": "<your key>" }
+    }
+  }
+}
+```
+
+## Files
+
+- `server.mjs`: the maintained server (MCP SDK `McpServer`, zod-typed inputs, trimmed responses).
+- `index.js`, `server.js`: earlier prototypes, kept for reference.
